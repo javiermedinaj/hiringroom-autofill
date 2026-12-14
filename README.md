@@ -3,6 +3,7 @@
 [![Código abierto](https://img.shields.io/badge/c%C3%B3digo-abierto-191712?logo=github)](https://github.com/javiermedinaj/hiringroom-autofill)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-191712)](LICENSE)
 
+> **Demo:** https://hiringroom-autofill.vercel.app ·
 > **Forkeá el proyecto:** https://github.com/javiermedinaj/hiringroom-autofill/fork
 
 Sitio estático (HTML + CSS + JS, sin dependencias) que explica y configura el
@@ -74,7 +75,8 @@ tenga el manifest MV3, el `content.js` y los íconos.
 
 ## Publicar
 
-Subí **el contenido de esta carpeta** (`web/`) a GitHub Pages, Netlify, Vercel o
+Está publicado en Vercel, conectado a este repo: cada push a `main` despliega solo.
+Para tu fork, importalo en Vercel (sin build, raíz `/`) o subí **el contenido de esta carpeta** a GitHub Pages, Netlify o
 cualquier hosting estático. `index.html` tiene que quedar en la raíz pública.
 
 No hace falta ejecutar el build en el host: `assets/` ya viene generado. Si
