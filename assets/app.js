@@ -242,11 +242,46 @@
     });
   }
 
+  /* Videos demostrativos (tabs) -------------------------------------------- */
+
+  function initDemoSwitcher() {
+    var root = $('[data-demo-switcher]');
+    if (!root) return;
+    var player = $('[data-demo-player]', root);
+    var caption = $('[data-demo-caption]', root);
+    var tabs = $$('.demo-tab', root);
+    if (!player || !tabs.length) return;
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        if (tab.classList.contains('is-active')) return;
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        var src = tab.getAttribute('data-src');
+        var poster = tab.getAttribute('data-poster');
+        var text = tab.getAttribute('data-caption');
+        player.pause();
+        if (poster) player.setAttribute('poster', poster);
+        if (src) {
+          var source = $('source', player);
+          if (source) source.setAttribute('src', src);
+          player.setAttribute('src', src);
+          player.load();
+        }
+        if (caption && text) caption.textContent = text;
+      });
+    });
+  }
+
   /* Init -------------------------------------------------------------------- */
 
   function init() {
     initNav();
     initDemo();
+    initDemoSwitcher();
     initReveal();
   }
 
