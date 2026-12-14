@@ -96,7 +96,7 @@
         country: 'Argentina',
         institution: ['Universidad de Buenos Aires'],
         level: ['Universitario', 'Grado'],
-        area: ['Administración', 'Administración y Gestión'],
+        area: ['Adm. de Empresas', 'Administración', 'Administración y Gestión'],
         status: ['Graduado'],
         from: ['Marzo', '2013'],
         to: ['Diciembre', '2018'],
