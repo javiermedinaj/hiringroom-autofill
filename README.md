@@ -3,7 +3,7 @@
 [![Código abierto](https://img.shields.io/badge/c%C3%B3digo-abierto-191712?logo=github)](https://github.com/javiermedinaj/hiringroom-autofill)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-191712)](LICENSE)
 
-> **Demo:** https://javiermedinaj.github.io/hiringroom-autofill/ ·
+> **Demo:** https://javiermedina.me/hiringroom-autofill/ ·
 > **Forkeá el proyecto:** https://github.com/javiermedinaj/hiringroom-autofill/fork
 
 Sitio estático (HTML + CSS + JS, sin dependencias) que explica y configura el
