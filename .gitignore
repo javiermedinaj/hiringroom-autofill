@@ -1,0 +1,16 @@
+# Datos personales: nunca al repo
+profile.json
+*.profile.json
+*.user.js
+!src/*.user.js
+hiringroom-autofill*.zip
+*.zip
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+node_modules/
+*.log

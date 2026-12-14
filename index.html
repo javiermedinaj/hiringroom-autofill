@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HiringRoom AutoFill — completá el formulario de postulación con tus datos</title>
+  <meta name="description" content="Un userscript gratuito que completa el formulario de postulación de HiringRoom con tus datos personales, estudios, idiomas y experiencia. No envía la postulación: vos revisás y decidís.">
+  <meta name="theme-color" content="#f2eee2">
+  <meta property="og:title" content="HiringRoom AutoFill">
+  <meta property="og:description" content="Cargá tu perfil una vez. El formulario de HiringRoom se completa solo. Vos revisás y enviás.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/icon128.png" type="image/png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="HiringRoom AutoFill, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M3 10.5l4 4L17 4.5" stroke="#191712" stroke-width="2.4" stroke-linecap="square"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">HiringRoom <em>AutoFill</em></span>
+          <span class="brand-sub">Userscript · v<span data-version>1.3.0</span></span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Secciones">
+        <a href="#que-es">Qué es</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#instalar">Instalar</a>
+        <a href="#guia">Guía</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="gh-link" href="https://github.com/javiermedinaj/hiringroom-autofill" target="_blank" rel="noopener noreferrer" aria-label="Código abierto: ver el repositorio en GitHub" title="Código abierto en GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span class="gh-link-label">Código abierto</span>
+        </a>
+        <a class="btn btn--primary btn--small" href="configurador.html">Configurar mi script <span class="arrow" aria-hidden="true">→</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span>
+          <span class="sr-only">Abrir menú</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="wrap">
+        <a href="#que-es">Qué es <span aria-hidden="true">01</span></a>
+        <a href="#como-funciona">Cómo funciona <span aria-hidden="true">02</span></a>
+        <a href="#instalar">Instalar <span aria-hidden="true">03</span></a>
+        <a href="#guia">Guía de uso <span aria-hidden="true">04</span></a>
+        <a href="#faq">Preguntas <span aria-hidden="true">05</span></a>
+        <a href="configurador.html">Configurar mi script <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/javiermedinaj/hiringroom-autofill" target="_blank" rel="noopener noreferrer">Código en GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="tag">v<span data-version>1.3.0</span></span>
+            <span class="eyebrow">Userscript para HiringRoom</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line">Tu perfil, listo.</span>
+            <span class="line">El formulario,</span>
+            <span class="line"><span class="hl">completo.</span></span>
+          </h1>
+
+          <p class="hero-lede">
+            Un script que carga tus datos personales, estudios, idiomas y experiencia
+            en el formulario de postulación de <strong>HiringRoom</strong>. Sin servidores,
+            sin cuentas y sin automatizar el envío: <strong>vos revisás y decidís</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="configurador.html">Configurar mi script <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="#como-funciona">Ver cómo funciona</a>
+          </div>
+
+          <ul class="hero-facts">
+            <li>No envía postulaciones</li>
+            <li>No sube tu CV</li>
+            <li>Tus datos quedan en tu navegador</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="mock-stack"></div>
+          <div class="browser">
+            <div class="browser-bar">
+              <span class="browser-dot"></span>
+              <span class="browser-dot"></span>
+              <span class="browser-dot"></span>
+              <span class="browser-url">hiringroom.com/jobs/get_vacancy/…/candidates/new</span>
+            </div>
+
+            <div class="demo-form" data-demo>
+              <div class="demo-step">
+                <span>Paso 2 · Datos personales</span>
+                <span class="demo-progress"><i></i><i></i><i></i></span>
+              </div>
+              <h3>Contanos sobre vos</h3>
+
+              <div class="demo-grid">
+                <div class="demo-field" data-demo-field data-value="Ana">
+                  <span class="demo-label">Nombre</span>
+                  <div class="demo-box"><span class="demo-value"></span></div>
+                </div>
+                <div class="demo-field" data-demo-field data-value="Gómez">
+                  <span class="demo-label">Apellido</span>
+                  <div class="demo-box"><span class="demo-value"></span></div>
+                </div>
+                <div class="demo-field demo-field--wide" data-demo-field data-value="ana.gomez@example.com">
+                  <span class="demo-label">Email</span>
+                  <div class="demo-box"><span class="demo-value"></span></div>
+                </div>
+                <div class="demo-field" data-demo-field data-value="30.123.456">
+                  <span class="demo-label">DNI</span>
+                  <div class="demo-box"><span class="demo-value"></span></div>
+                </div>
+                <div class="demo-field" data-demo-field data-value="11 2345-6789">
+                  <span class="demo-label">Teléfono</span>
+                  <div class="demo-box"><span class="demo-value"></span></div>
+                </div>
+                <div class="demo-field demo-field--wide">
+                  <span class="demo-label">Nacionalidad</span>
+                  <div class="demo-box demo-select"><span class="demo-value">Argentina</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-panel hr-panel">
+            <div class="hr-panel-head">HiringRoom · AutoFill <span>–</span></div>
+            <div class="hr-panel-body">
+              <span class="hr-btn">1 · Leer tarjetas → consola</span>
+              <span class="hr-btn">2 · Diagnóstico (opciones)</span>
+              <span class="hr-btn hr-btn--primary">3 · Rellenar formulario</span>
+              <span class="hr-btn hr-btn--danger">Detener</span>
+              <div class="hr-log"><div class="info">Rellenando…</div><div>— Datos personales —</div><div class="ok">firstname: Ana</div><div class="ok">email: ana.gomez@example.com</div><div class="ok">— Fin: 27 ok · 1 aviso · 0 errores —</div><div class="info">Revisá y clickeá "Enviar postulación" vos.</div></div>
+            </div>
+          </div>
+
+          <div class="stamp">No envía<span>postulaciones</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item">No envía postulaciones</span>
+          <span class="ticker-item">No sube tu CV</span>
+          <span class="ticker-item">No pide contraseñas</span>
+          <span class="ticker-item">No usa servidores</span>
+          <span class="ticker-item">Vos revisás</span>
+          <span class="ticker-item">Vos enviás</span>
+        </div>
+        <div class="ticker-group">
+          <span class="ticker-item">No envía postulaciones</span>
+          <span class="ticker-item">No sube tu CV</span>
+          <span class="ticker-item">No pide contraseñas</span>
+          <span class="ticker-item">No usa servidores</span>
+          <span class="ticker-item">Vos revisás</span>
+          <span class="ticker-item">Vos enviás</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 · Qué es -->
+    <section class="section" id="que-es">
+      <div class="wrap section-grid">
+        <div class="rail">
+          <span class="num" aria-hidden="true">01</span>
+          <span class="eyebrow">Qué es</span>
+        </div>
+
+        <div class="section-body">
+          <h2>Un script chico. Una tarea concreta.</h2>
+          <p class="lede">
+            HiringRoom AutoFill es un <strong>userscript</strong>: un archivo que tu navegador
+            ejecuta únicamente en las páginas de postulación de HiringRoom. Agrega un panel
+            arriba a la derecha y completa el formulario con el perfil que armaste en esta
+            página. No hay servidores, cuentas ni bots.
+          </p>
+          <p class="lede">
+            Pensalo como un ayudante que copia y pega por vos. La revisión final y el clic
+            en <strong>“Enviar postulación”</strong> siguen siendo tuyos.
+          </p>
+
+          <blockquote class="pullquote">
+            <p>“No es un bot: es un ayudante que copia y pega por vos.”</p>
+          </blockquote>
+
+          <dl class="spec-list">
+            <div>
+              <dt>Formato</dt>
+              <dd>Userscript (Tampermonkey), bookmarklet o extensión propia.</dd>
+            </div>
+            <div>
+              <dt>Dónde corre</dt>
+              <dd>En tu navegador, dentro de la pestaña de HiringRoom.</dd>
+            </div>
+            <div>
+              <dt>Qué toca</dt>
+              <dd>Pasos 2 y 3 del formulario: datos, estudios, idiomas, experiencia y redes.</dd>
+            </div>
+            <div>
+              <dt>Qué no toca</dt>
+              <dd>El CV, la foto, los captchas y el botón de enviar.</dd>
+            </div>
+            <div>
+              <dt>Datos</dt>
+              <dd>Quedan en tu navegador y dentro del archivo que generás.</dd>
+            </div>
+            <div>
+              <dt>Precio</dt>
+              <dd>Gratis. Sin cuenta, sin registro, sin analytics.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Qué hace / qué no -->
+    <section class="section" id="alcance">
+      <div class="wrap section-grid">
+        <div class="rail">
+          <span class="num" aria-hidden="true">02</span>
+          <span class="eyebrow">Alcance</span>
+        </div>
+
+        <div class="section-body">
+          <h2>Transparente por diseño.</h2>
+          <p class="lede">
+            Esto es exactamente lo que el script toca y lo que deja intacto. Si algo no está
+            en la lista de la izquierda, el script no lo hace.
+          </p>
+
+          <div class="compare">
+            <div>
+              <h3>Lo que hace</h3>
+              <ul class="checklist checklist--yes">
+                <li><span class="mark" aria-hidden="true">✓</span><span>Completa <strong>datos personales</strong>, educación, idiomas y experiencia.</span></li>
+                <li><span class="mark" aria-hidden="true">✓</span><span>Crea las tarjetas que falten con <strong>“+ Añadir educación / idioma / experiencia”</strong>.</span></li>
+                <li><span class="mark" aria-hidden="true">✓</span><span>Elige opciones en los desplegables <strong>por texto</strong>, probando alternativas en orden.</span></li>
+                <li><span class="mark" aria-hidden="true">✓</span><span>Navega solo entre el <strong>paso 2</strong> y el <strong>paso 3</strong> del formulario.</span></li>
+                <li><span class="mark" aria-hidden="true">✓</span><span>Agrega redes sociales y mensaje adicional si la oferta los pide.</span></li>
+                <li><span class="mark" aria-hidden="true">✓</span><span>Te muestra un <strong>log</strong> con lo que salió bien, lo que revisar y lo que falló.</span></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3>Lo que no hace</h3>
+              <ul class="checklist checklist--no">
+                <li><span class="mark" aria-hidden="true">✕</span><span><strong>No envía</strong> la postulación. Nunca hace clic en “Enviar postulación”.</span></li>
+                <li><span class="mark" aria-hidden="true">✕</span><span><strong>No sube el CV</strong> ni la foto: los archivos se adjuntan a mano.</span></li>
+                <li><span class="mark" aria-hidden="true">✕</span><span><strong>No resuelve captchas</strong> ni verificaciones de seguridad.</span></li>
+                <li><span class="mark" aria-hidden="true">✕</span><span><strong>No crea cuentas</strong> ni pide contraseñas.</span></li>
+                <li><span class="mark" aria-hidden="true">✕</span><span><strong>No manda tus datos</strong> a ningún servidor propio.</span></li>
+                <li><span class="mark" aria-hidden="true">✕</span><span><strong>No postula por vos</strong> a varias ofertas ni automatiza el envío masivo.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="compare-note">— Si una oferta cambia los textos de sus desplegables, el script te lo dice en el log. Ahí entra el Diagnóstico.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Cómo funciona -->
+    <section class="section" id="como-funciona">
+      <div class="wrap section-grid">
+        <div class="rail">
+          <span class="num" aria-hidden="true">03</span>
+          <span class="eyebrow">Cómo funciona</span>
+        </div>
+
+        <div class="section-body">
+          <h2>Cuatro pasos. Una sola vez.</h2>
+          <p class="lede">
+            Primero armás el perfil y generás el script. Después, cada postulación es
+            abrir la oferta, apretar “Rellenar” y revisar.
+          </p>
+
+          <div class="how">
+            <div class="how-step">
+              <span class="how-num" aria-hidden="true">01</span>
+              <div class="how-copy">
+                <h3>Armá tu perfil</h3>
+                <p>Completá el configurador con lo que querés que el script cargue. Podés dejar secciones vacías: simplemente no las toca. Si ya tenés un <code>profile.json</code>, importalo.</p>
+                <span class="mono">≈ 5 minutos, una vez</span>
+              </div>
+            </div>
+
+            <div class="how-step">
+              <span class="how-num" aria-hidden="true">02</span>
+              <div class="how-copy">
+                <h3>Generá e instalá</h3>
+                <p>Copiá el script en Tampermonkey, arrastrá el bookmarklet o cargá la extensión. Elegí una sola forma: las tres usan el mismo perfil.</p>
+                <span class="mono">Copiar / pegar o cargar un ZIP</span>
+              </div>
+            </div>
+
+            <div class="how-step">
+              <span class="how-num" aria-hidden="true">03</span>
+              <div class="how-copy">
+                <h3>Abrí una postulación</h3>
+                <p>Entrá a una oferta de HiringRoom y avanzá al paso 2. El panel “HiringRoom · AutoFill” aparece arriba a la derecha.</p>
+                <span class="mono">hiringroom.com/jobs/…</span>
+              </div>
+            </div>
+
+            <div class="how-step">
+              <span class="how-num" aria-hidden="true">04</span>
+              <div class="how-copy">
+                <h3>Revisá y enviá</h3>
+                <p>Click en “3 · Rellenar formulario”. Leé el log, corregí lo que haga falta y apretá “Enviar postulación” vos.</p>
+                <span class="mono">La decisión final es tuya</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="how-note">
+            <strong>El CV se adjunta a mano.</strong> Los navegadores no permiten que un script
+            elija un archivo del disco por vos. El script no intenta hacerlo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Instalar -->
+    <section class="section" id="instalar">
+      <div class="wrap section-grid">
+        <div class="rail">
+          <span class="num" aria-hidden="true">04</span>
+          <span class="eyebrow">Instalar</span>
+        </div>
+
+        <div class="section-body">
+          <h2>Elegí cómo correrlo.</h2>
+          <p class="lede">
+            Las tres opciones usan el mismo perfil y el mismo script. Cambia dónde vive.
+            Si es tu primera vez, andá por Tampermonkey.
+          </p>
+
+          <div class="install">
+            <article class="install-opt install-opt--rec">
+              <span class="install-letter" aria-hidden="true">A</span>
+              <div>
+                <div class="install-head">
+                  <h3>Tampermonkey</h3>
+                  <span class="tag tag--accent">Recomendado</span>
+                </div>
+                <p class="install-copy">
+                  La forma más estable. El script se activa solo cuando entrás a una
+                  postulación y no depende de que ejecutes un enlace manualmente.
+                </p>
+                <div class="install-tags">
+                  <span class="tag tag--muted">Se activa solo</span>
+                  <span class="tag tag--muted">Chrome · Edge · Firefox</span>
+                  <span class="tag tag--muted">Requiere una extensión</span>
+                </div>
+                <details class="install-details">
+                  <summary>Ver los pasos</summary>
+                  <ol class="steps-list">
+                    <li>Instalá <a class="link" href="https://www.tampermonkey.net/" target="_blank" rel="noopener noreferrer">Tampermonkey</a> desde la tienda de tu navegador.</li>
+                    <li>En esta página, armá tu perfil y generá el script.</li>
+                    <li>En Tampermonkey, elegí <strong>“Crear un script nuevo”</strong>. Borrá todo el contenido y pegá el tuyo.</li>
+                    <li>Guardá con <code>Ctrl + S</code> (o <code>Cmd + S</code>).</li>
+                    <li>Abrí una postulación de HiringRoom. El panel aparece arriba a la derecha.</li>
+                  </ol>
+                </details>
+              </div>
+            </article>
+
+            <article class="install-opt">
+              <span class="install-letter" aria-hidden="true">B</span>
+              <div>
+                <div class="install-head">
+                  <h3>Bookmarklet</h3>
+                  <span class="tag">Sin instalar</span>
+                </div>
+                <p class="install-copy">
+                  Cero instalaciones: un enlace en la barra de marcadores que ejecutás
+                  manualmente en la página de la postulación. Ideal para probar una vez.
+                </p>
+                <div class="install-tags">
+                  <span class="tag tag--muted">Manual</span>
+                  <span class="tag tag--muted">Sin extensiones</span>
+                  <span class="tag tag--muted">Puede fallar por CSP</span>
+                </div>
+                <details class="install-details">
+                  <summary>Ver los pasos</summary>
+                  <ol class="steps-list">
+                    <li>Generá tu perfil y, en la pestaña <strong>Bookmarklet</strong>, arrastrá el botón a la barra de marcadores.</li>
+                    <li>Si no ves la barra, mostrala con <code>Ctrl + Shift + B</code>.</li>
+                    <li>Entrá a la postulación y hacé clic en el marcador <strong>AutoFill</strong>.</li>
+                    <li>El panel se agrega a la página. Después seguí igual que con Tampermonkey.</li>
+                  </ol>
+                </details>
+              </div>
+            </article>
+
+            <article class="install-opt">
+              <span class="install-letter" aria-hidden="true">C</span>
+              <div>
+                <div class="install-head">
+                  <h3>Extensión propia</h3>
+                  <span class="tag">Chrome / Edge</span>
+                </div>
+                <p class="install-copy">
+                  Un paquete armado con tus datos que solo pide permiso para HiringRoom.
+                  Se activa solo, como Tampermonkey, pero sin depender de otra extensión.
+                </p>
+                <div class="install-tags">
+                  <span class="tag tag--muted">Se activa solo</span>
+                  <span class="tag tag--muted">Solo HiringRoom</span>
+                  <span class="tag tag--muted">Modo desarrollador</span>
+                </div>
+                <details class="install-details">
+                  <summary>Ver los pasos</summary>
+                  <ol class="steps-list">
+                    <li>Generá tu perfil y descargá el ZIP desde la pestaña <strong>Extensión</strong>.</li>
+                    <li>Descomprimilo en una carpeta que no vayas a borrar.</li>
+                    <li>Abrí <code>chrome://extensions</code>, activá <strong>Modo de desarrollador</strong> y elegí <strong>“Cargar descomprimida”</strong>.</li>
+                    <li>Abrí una postulación. El panel aparece arriba a la derecha.</li>
+                  </ol>
+                </details>
+              </div>
+            </article>
+          </div>
+
+          <p class="install-foot">
+            No hay una versión publicada en la Chrome Web Store: cada persona genera la suya
+            con sus propios datos. Por eso también es importante no compartir el archivo generado.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Guía -->
+    <section class="section" id="guia">
+      <div class="wrap section-grid">
+        <div class="rail">
+          <span class="num" aria-hidden="true">05</span>
+          <span class="eyebrow">En la postulación</span>
+        </div>
+
+        <div class="section-body">
+          <h2>Qué hacer cuando el panel aparece.</h2>
+          <p class="lede">
+            El formulario de HiringRoom tiene tres pasos. El script trabaja en el 2 y el 3,
+            y navega entre ellos sin apretar “Continuar”.
+          </p>
+
+          <div class="guide">
+            <div class="guide-steps">
+              <div class="guide-step">
+                <div>
+                  <h3>Adjuntá tu CV</h3>
+                  <p>Paso 1. El script no puede subir archivos: elegí el PDF vos. Después avanzá al paso 2.</p>
+                </div>
+              </div>
+
+              <div class="guide-step">
+                <div>
+                  <h3>Rellená el formulario</h3>
+                  <p>Click en <strong>“3 · Rellenar formulario”</strong>. El script completa los datos personales y salta solo al paso 3 para cargar estudios, idiomas y experiencia.</p>
+                </div>
+              </div>
+
+              <div class="guide-step">
+                <div>
+                  <h3>Leé el log</h3>
+                  <p><strong>Verde</strong>: listo. <strong>Amarillo</strong>: revisá ese campo. <strong>Rojo</strong>: no encontró la opción. En ese caso usá “2 · Diagnóstico” y copiá los textos exactos.</p>
+                </div>
+              </div>
+
+              <div class="guide-step">
+                <div>
+                  <h3>Revisá y enviá</h3>
+                  <p>El script nunca envía. Leé cada sección, corregí a mano lo que falte y apretá <strong>“Enviar postulación”</strong>.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="guide-aside">
+              <div class="hr-panel panel-demo" aria-hidden="true">
+                <div class="hr-panel-head">HiringRoom · AutoFill <span>–</span></div>
+                <div class="hr-panel-body">
+                  <span class="hr-btn">1 · Leer tarjetas → consola</span>
+                  <span class="hr-btn">2 · Diagnóstico (opciones)</span>
+                  <span class="hr-btn hr-btn--primary">3 · Rellenar formulario</span>
+                  <span class="hr-btn hr-btn--danger">Detener</span>
+                  <span class="hr-btn">Copiar log</span>
+                  <div class="hr-log"><div class="info">Rellenando…</div><div>— Datos personales —</div><div class="ok">firstname: Ana</div><div class="ok">lastname: Gómez</div><div class="ok">email: ana.gomez@example.com</div><div class="ok">type_doc: Documento de identidad</div><div class="ok">location.province: Capital Federal</div><div class="warn">permanent_address: no encontrado</div><div>— Educación —</div><div class="ok">educations: 1 tarjeta(s) listas</div><div class="ok">study_level: Universitario</div><div>— Idiomas —</div><div class="ok">languages: 2 tarjeta(s) listas</div><div>— Experiencia laboral —</div><div class="ok">posts: 2 tarjeta(s) listas</div><div class="ok">— Fin: 31 ok · 1 aviso · 0 errores —</div><div class="info">Revisá y clickeá "Enviar postulación" vos.</div></div>
+                </div>
+              </div>
+              <p class="panel-caption"><span>Así se ve el panel</span><span>No es un botón de enviar</span></p>
+            </div>
+          </div>
+
+          <p class="how-note">
+            <strong>Diagnóstico</strong> abre cada desplegable vacío y guarda sus opciones reales
+            en la consola (F12). Copiá esos textos en el configurador, separados por línea, y
+            volvé a generar el script. Es la forma de adaptarlo a cada oferta.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · Privacidad -->
+    <section class="band" id="privacidad">
+      <div class="wrap section-grid">
+        <div class="rail">
+          <span class="num" aria-hidden="true">06</span>
+          <span class="eyebrow">Privacidad</span>
+        </div>
+
+        <div class="section-body">
+          <h2>Tus datos no pasan por servidores nuestros.</h2>
+          <p class="lede">
+            El configurador guarda el perfil en el <strong>localStorage</strong> de este sitio.
+            El script generado lleva tus datos adentro del archivo. No hay backend, no hay
+            cuentas y no hay analytics.
+          </p>
+          <p class="lede">
+            Cuando vos enviás la postulación, HiringRoom recibe lo que cargaste, igual que en
+            cualquier postulación. La diferencia es que este script no manda nada por su cuenta.
+          </p>
+
+          <div class="facts">
+            <div class="fact">
+              <b>0</b>
+              <span>Servidores propios</span>
+            </div>
+            <div class="fact">
+              <b>0</b>
+              <span>Cookies de terceros</span>
+            </div>
+            <div class="fact">
+              <b>0</b>
+              <span>Postulaciones enviadas</span>
+            </div>
+          </div>
+
+          <p class="band-warning">
+            <strong>Ojo:</strong> el archivo <code>.user.js</code>, el ZIP y el
+            <code>profile.json</code> contienen tus datos personales. Si los compartís,
+            los compartís con todo lo que incluyen. Esta página no los recibe: se generan
+            en tu navegador.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap section-grid">
+        <div class="rail">
+          <span class="num" aria-hidden="true">07</span>
+          <span class="eyebrow">Preguntas</span>
+        </div>
+
+        <div class="section-body">
+          <h2>Lo que suele preguntarse.</h2>
+          <p class="lede">
+            Si tu duda no está acá, revisá el log del panel: casi siempre dice qué pasó.
+          </p>
+
+          <div class="faq">
+            <details>
+              <summary>¿Qué es un userscript y por qué necesito Tampermonkey? <span class="plus" aria-hidden="true">+</span></summary>
+              <div class="answer">
+                <p>Un userscript es un archivo de JavaScript que una extensión del navegador ejecuta en páginas específicas. Tampermonkey es la extensión más difundida para hacerlo. Vos le pegás el script una vez y él se encarga de correrlo cuando entrás a HiringRoom.</p>
+                <p>Si no querés instalar Tampermonkey, podés usar el bookmarklet o la extensión propia que genera esta página.</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>¿El script envía la postulación? <span class="plus" aria-hidden="true">+</span></summary>
+              <div class="answer">
+                <p><strong>No.</strong> Completa campos y navega entre los pasos 2 y 3, pero nunca hace clic en “Enviar postulación”. El envío lo hacés vos después de revisar.</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>¿Necesito saber programar? <span class="plus" aria-hidden="true">+</span></summary>
+              <div class="answer">
+                <p>No. El configurador arma el archivo por vos: completás un formulario, copiás el resultado y lo pegás en Tampermonkey. Los pasos están explicados arriba.</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>No aparece el panel. ¿Qué reviso? <span class="plus" aria-hidden="true">+</span></summary>
+              <div class="answer">
+                <ul>
+                  <li>Que estés en una URL de postulación de HiringRoom (<code>/candidates/new</code> o <code>/microsite/…/new</code>).</li>
+                  <li>Que Tampermonkey esté activo y con permiso para ejecutarse en <code>hiringroom.com</code>.</li>
+                  <li>Que el panel no esté minimizado: si ves la barra del título, hacé clic en “–”.</li>
+                  <li>Recargá la página después de instalar o actualizar el script.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details>
+              <summary>El log dice “sin match para…” o el desplegable no coincide. <span class="plus" aria-hidden="true">+</span></summary>
+              <div class="answer">
+                <p>Los textos de los desplegables cambian entre ofertas. En la postulación, click en <strong>“2 · Diagnóstico”</strong>: abre cada menú y guarda las opciones reales en la consola (F12, <code>window.__hrOptions</code>).</p>
+                <p>Copiá el texto exacto en el configurador, una alternativa por línea, y volvé a generar el script. Se prueban en orden hasta encontrar una coincidencia.</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>¿Sube mi CV o mi foto? <span class="plus" aria-hidden="true">+</span></summary>
+              <div class="answer">
+                <p>No. Los campos de archivo se completan a mano porque el navegador no permite que un script elija un archivo del disco. El script solo avisa si el CV no está adjunto.</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>¿Funciona en el celular? <span class="plus" aria-hidden="true">+</span></summary>
+              <div class="answer">
+                <p>No lo recomendamos. El formulario de HiringRoom está pensado para escritorio y el panel necesita espacio. En Android existen navegadores con soporte de userscripts, pero no es el caso de uso principal.</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>¿Puedo agregarlo a Paletools? <span class="plus" aria-hidden="true">+</span></summary>
+              <div class="answer">
+                <p><strong>No.</strong> Paletools es una extensión para el Web App de EA FC (Ultimate Team): no es un gestor de userscripts ni permite cargar scripts de terceros. Para este caso usá Tampermonkey, el bookmarklet o la extensión de esta página.</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>¿Es legal? ¿Me pueden banear? <span class="plus" aria-hidden="true">+</span></summary>
+              <div class="answer">
+                <p>Es una herramienta de productividad personal: no evade captchas, no crea cuentas, no envía postulaciones y no automatiza el envío masivo. Aun así, cada sitio tiene sus términos: revisalos y usalo bajo tu responsabilidad.</p>
+                <p>Este proyecto no está afiliado a HiringRoom. Usalo con tus propios datos y revisá siempre cada postulación antes de enviarla.</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>¿Dónde quedan mis datos? <span class="plus" aria-hidden="true">+</span></summary>
+              <div class="answer">
+                <p>En el <code>localStorage</code> de este sitio (en tu navegador) y dentro del archivo que generás. No hay servidor ni base de datos. Podés borrarlos con el botón “Borrar datos” del configurador.</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>¿Puedo compartir mi script con otra persona? <span class="plus" aria-hidden="true">+</span></summary>
+              <div class="answer">
+                <p>No es recomendable: el archivo incluye tu nombre, email, DNI, teléfono y domicilio. Si querés que alguien más lo use, compartí esta página para que arme el suyo con sus propios datos.</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>El bookmarklet no hace nada. <span class="plus" aria-hidden="true">+</span></summary>
+              <div class="answer">
+                <p>Puede ser la política de seguridad (CSP) de HiringRoom, que bloquea los enlaces <code>javascript:</code>. En ese caso usá Tampermonkey o la extensión: corren en un contexto separado y no dependen de la CSP del sitio.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cierre -->
+    <section class="final">
+      <div class="wrap final-inner">
+        <div>
+          <p class="eyebrow eyebrow--accent">Empezá por tu perfil</p>
+          <h2 style="margin-top: 18px;">Menos copiar y pegar. Más revisar y enviar.</h2>
+          <p>Armá tu perfil una vez, generá el script y probalo en la próxima postulación. Si algo no coincide, el log te dice dónde mirar.</p>
+        </div>
+
+        <div class="final-actions">
+          <a class="btn btn--primary" href="configurador.html">Configurar mi script <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="script.html">Ver el código base</a>
+          <a class="btn btn--ghost btn--gh" href="https://github.com/javiermedinaj/hiringroom-autofill/fork" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 5.37v.63a1 1 0 001 1h4a1 1 0 001-1v-.63a2.25 2.25 0 111.5 0V6a2.5 2.5 0 01-2.5 2.5h-1.25v2.13a2.25 2.25 0 11-1.5 0V8.5H6A2.5 2.5 0 013.5 6v-.63a2.25 2.25 0 111.5 0zM4.25 3.5a.75.75 0 100 1.5.75.75 0 000-1.5zm7.5 0a.75.75 0 100 1.5.75.75 0 000-1.5zM8 12a.75.75 0 100 1.5.75.75 0 000-1.5z"/></svg>
+            Forkear en GitHub
+          </a>
+          <span class="final-meta">v<span data-version>1.3.0</span> · sin cuenta · sin servidores</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">HiringRoom <em>AutoFill</em></span>
+          <p>Un ayudante para no tipear el mismo formulario en cada postulación. Hecho para revisar, no para enviar por vos.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>El sitio</h3>
+          <ul>
+            <li><a href="#que-es">Qué es</a></li>
+            <li><a href="#instalar">Cómo instalarlo</a></li>
+            <li><a href="configurador.html">Configurador</a></li>
+            <li><a href="script.html">Código del script</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Ayuda</h3>
+          <ul>
+            <li><a href="#guia">Guía de uso</a></li>
+            <li><a href="#faq">Preguntas frecuentes</a></li>
+            <li><a href="#privacidad">Privacidad</a></li>
+            <li><a href="https://www.tampermonkey.net/" target="_blank" rel="noopener noreferrer">Descargar Tampermonkey</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Código abierto</h3>
+          <ul>
+            <li><a href="https://github.com/javiermedinaj/hiringroom-autofill" target="_blank" rel="noopener noreferrer">Repositorio en GitHub</a></li>
+            <li><a href="https://github.com/javiermedinaj/hiringroom-autofill/fork" target="_blank" rel="noopener noreferrer">Forkear el proyecto</a></li>
+            <li><a href="https://github.com/javiermedinaj/hiringroom-autofill/issues" target="_blank" rel="noopener noreferrer">Reportar un problema</a></li>
+            <li><a href="https://github.com/javiermedinaj/hiringroom-autofill/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <span>No afiliado a HiringRoom. Usalo con tus propios datos y revisá cada postulación.</span>
+        <span>Hecho por <a href="https://javiermedina.tech" target="_blank" rel="noopener noreferrer">Javier Medina</a> · v<span data-version>1.3.0</span></span>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">Auto<em>Fill</em></div>
+    </div>
+  </footer>
+
+  <script src="assets/version.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
