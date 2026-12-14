@@ -1,122 +1,119 @@
-# HiringRoom AutoFill — sitio
+# HiringRoom AutoFill
 
-[![Código abierto](https://img.shields.io/badge/c%C3%B3digo-abierto-191712?logo=github)](https://github.com/javiermedinaj/hiringroom-autofill)
+[![Demo en vivo](https://img.shields.io/badge/demo-hiringroom--autofill.vercel.app-d8f238?style=flat&labelColor=191712)](https://hiringroom-autofill.vercel.app)
+[![Versión](https://img.shields.io/badge/versi%C3%B3n-1.3.0-191712)](assets/version.js)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-191712)](LICENSE)
+[![Sin dependencias](https://img.shields.io/badge/dependencias-0-191712)](#estructura-del-proyecto)
 
-> **Demo:** https://hiringroom-autofill.vercel.app ·
-> **Forkeá el proyecto:** https://github.com/javiermedinaj/hiringroom-autofill/fork
+Herramienta **open source** y **100% client-side** (HTML + CSS + JS, sin servidores ni cuentas) para armar tu perfil laboral una sola vez y generar tu propio script de autocompletado para formularios de **HiringRoom**.
 
-Sitio estático (HTML + CSS + JS, sin dependencias) que explica y configura el
-userscript **HiringRoom AutoFill**. Está pensado para que cualquier persona
-arme su propio perfil, genere su copia del script y la instale sin tocar código.
+> **Usalo ahora:** https://hiringroom-autofill.vercel.app · **Configurador:** https://hiringroom-autofill.vercel.app/configurador.html · **Forkeá el repo:** https://github.com/javiermedinaj/hiringroom-autofill/fork
 
-- `index.html` — landing: qué es, qué hace, cómo instalarlo, guía y preguntas.
-- `configurador.html` — formulario por pasos + salida (script, bookmarklet, ZIP, JSON).
-- `script.html` — código base sin datos personales.
-- `assets/` — estilos, JS y assets generados.
-- `src/userscript.template.js` — copia **sin datos** del userscript, con el marcador
-  `__HR_PROFILE__` donde va el perfil de cada persona.
-- `tools/` — build, tests y servidor local.
+---
 
-> El userscript original del repo (`../autohiringv2.js`) **no se modifica**.
-> El sitio trabaja sobre una copia saneada.
+## Vista previa
 
-## Ver el sitio
+| 01 · Configurar y arrastrar marcador | 02 · Rellenar en HiringRoom (sin enviar) |
+| :---: | :---: |
+| ![Configurador y bookmarklet](assets/demo-setup-poster.jpg) | ![Panel HiringRoom AutoFill en acción](assets/demo-poster.jpg) |
+| [Ver video demo (00:14)](https://hiringroom-autofill.vercel.app/assets/demo-setup.mp4) | [Ver video demo (00:18)](https://hiringroom-autofill.vercel.app/assets/demo.mp4) |
 
-Con doble clic en `index.html` funciona, pero para probar portapapeles y
-`localStorage` conviene servirlo por HTTP:
+---
 
-```powershell
-node tools/serve.mjs          # http://127.0.0.1:4173
-# o
-PORT=8080 node tools/serve.mjs
-```
+## Qué hace y qué no hace
 
-No hay backend ni build en runtime: son archivos estáticos.
+| Hace | No hace |
+| :--- | :--- |
+| Completa **datos personales** (`#step2`) y navega automáticamente a `#step3`. | **No envía** la postulación: el clic en *"Enviar postulación"* siempre es tuyo. |
+| Crea y rellena tarjetas de **educación, idiomas y experiencia laboral**. | **No sube tu CV ni tu foto** (los navegadores bloquean el acceso automático a archivos). |
+| Selecciona opciones en desplegables **por texto** probando alternativas en orden. | **No resuelve captchas** ni pide contraseñas. |
+| Carga redes sociales, mensaje adicional y muestra un **log detallado** (ok / avisos / errores). | **No manda datos a ningún servidor** ni automatiza envíos masivos. |
 
-## Tests
+---
 
-```powershell
-node tools/test.mjs
-```
+## Cómo usarlo
 
-Verifica que el userscript generado compile, que solo cambie el bloque
-`PROFILE`, que el bookmarklet se pueda decodificar y que el ZIP de la extensión
-tenga el manifest MV3, el `content.js` y los íconos.
+1. Entrá a **[hiringroom-autofill.vercel.app/configurador.html](https://hiringroom-autofill.vercel.app/configurador.html)** y cargá tu perfil (podés exportar/importar tu `profile.json`).
+2. Hacé clic en **Generar script** y elegí una de las 3 formas de instalación:
 
-## Actualizar el template cuando cambie el userscript
+| Opción | Ideal para | Cómo se activa |
+| :--- | :--- | :--- |
+| **Tampermonkey** *(recomendado)* | Uso frecuente en Chrome, Edge o Firefox | Automático al abrir una postulación |
+| **Bookmarklet** | Probar rápido sin instalar extensiones | Arrastrás el botón a la barra de marcadores y hacés clic en la oferta |
+| **Extensión propia (`.zip`)** | Chrome / Edge sin depender de Tampermonkey | Automático (cargada en modo desarrollador, solo con permiso en HiringRoom) |
 
-1. Actualizá `../autohiringv2.js` (o el archivo que uses como fuente).
-2. Regenerá el template:
+3. Abrí cualquier oferta en HiringRoom, adjuntá tu CV, hacé clic en **`3 · Rellenar formulario`**, revisá el log y enviá vos.
 
-   ```powershell
-   node tools/make-template.mjs
-   ```
-
-   El script reemplaza **solo** el bloque `PROFILE` por `__HR_PROFILE__` y escribe
-   `src/userscript.template.js`. Si el userscript cambió de formato y no encuentra
-   los marcadores, hay que ajustar `make-template.mjs`.
-
-3. Verificá que no queden datos personales (reemplazá los valores por tu nombre,
-   email, DNI, teléfono y dirección reales; no los subas al repo):
-
-   ```powershell
-   Select-String -Path src\userscript.template.js -Pattern "TU_EMAIL|TU_DNI|TU_TELEFONO|TU_DIRECCION"
-   ```
-
-   El template debe tener el perfil vacío. Si tu script tiene datos fuera de
-   `PROFILE`, sanealos antes de publicar.
-
-4. Rebuild de los assets:
-
-   ```powershell
-   node tools/build.mjs
-   ```
-
-## Publicar
-
-Está publicado en Vercel, conectado a este repo: cada push a `main` despliega solo.
-Para tu fork, importalo en Vercel (sin build, raíz `/`) o subí **el contenido de esta carpeta** a GitHub Pages, Netlify o
-cualquier hosting estático. `index.html` tiene que quedar en la raíz pública.
-
-No hace falta ejecutar el build en el host: `assets/` ya viene generado. Si
-preferís que el build corra en CI, agregá `node tools/build.mjs` antes de publicar.
-
-**No publiques** archivos con datos personales de nadie: `profile.json`,
-`.user.js` generados, ZIP de extensiones ni capturas con datos reales. El único
-template publicable es `src/userscript.template.js` (perfil vacío).
+---
 
 ## Privacidad
 
-- No hay backend, analytics ni cookies.
-- El perfil se guarda en `localStorage` del navegador.
-- El script generado, el bookmarklet y el ZIP llevan los datos adentro: si se
-  comparten, se comparten los datos.
-- Cuando la persona envía la postulación, HiringRoom recibe el formulario, como
-  siempre. El script no envía nada por su cuenta.
+- **0 servidores propios, 0 analytics, 0 cookies de terceros.**
+- Tu perfil se guarda únicamente en el `localStorage` de tu navegador y se inyecta localmente en el archivo que generás.
+- **Importante:** el `.user.js`, el `.zip` y el `profile.json` generados contienen tus datos personales (nombre, email, DNI, teléfono). **No los compartas ni los subas a repositorios públicos.**
 
-## Limitaciones conocidas
+---
 
-- El script no sube el CV ni la foto (el navegador no lo permite).
-- No resuelve captchas ni envía postulaciones.
-- El bookmarklet es un enlace `javascript:` grande; algunos sitios con CSP
-  estricta lo bloquean. Para uso diario conviene Tampermonkey o la extensión.
-- La extensión se carga desempaquetada (modo desarrollador). No está publicada
-  en la Chrome Web Store porque cada copia lleva datos personales distintos.
+## Estructura del proyecto
+
+```text
+.
+├── index.html                  # Landing: alcance, demos en video, instalación y FAQ
+├── configurador.html           # Configurador por pasos + generación de salidas
+├── script.html                 # Visor del código base sin datos personales
+├── src/
+│   └── userscript.template.js  # Userscript saneado con el marcador __HR_PROFILE__
+├── assets/
+│   ├── generator.js            # Lógica pura: normalización, userscript, bookmarklet y ZIP MV3
+│   ├── configurador.js         # UI del configurador y persistencia en localStorage
+│   ├── app.js                  # Navegación, demo interactiva y selector de videos
+│   ├── styles.css              # Sistema visual completo
+│   ├── demo-setup.mp4          # Video demo: configurador + arrastre de bookmarklet
+│   └── demo.mp4                # Video demo: ejecución real en HiringRoom
+└── tools/
+    ├── serve.mjs               # Servidor estático local (sin dependencias)
+    ├── test.mjs                # Suite de 22 verificaciones automatizadas
+    ├── build.mjs               # Empaqueta template, versión e íconos en assets/
+    └── make-template.mjs       # Sanea un userscript local reemplazando PROFILE
+```
+
+---
+
+## Desarrollo local y tests
+
+Requiere **Node.js 18+** (no requiere `npm install`):
+
+```powershell
+# Levantar servidor local en http://127.0.0.1:4173
+node tools/serve.mjs
+
+# Correr los 22 tests (compilación del script, bookmarklet y ZIP MV3)
+node tools/test.mjs
+
+# Regenerar assets derivados después de editar src/userscript.template.js
+node tools/build.mjs
+```
+
+---
+
+## Desplegar tu propio fork
+
+1. Hacé un **[fork](https://github.com/javiermedinaj/hiringroom-autofill/fork)** de este repositorio.
+2. Importalo en **Vercel**, **Netlify** o **Cloudflare Pages** con raíz `/` y **sin comando de build** (es un sitio 100% estático).
+
+---
 
 ## Contribuir
 
-1. Hacé un [fork](https://github.com/javiermedinaj/hiringroom-autofill/fork) del repo.
-2. Creá una rama: `git checkout -b mi-mejora`.
-3. Corré `node tools/test.mjs` antes de commitear.
-4. Abrí un pull request. **Nunca** subas perfiles, `.user.js` generados ni
-   capturas con datos reales.
+1. Hacé un [fork](https://github.com/javiermedinaj/hiringroom-autofill/fork) y creá una rama: `git checkout -b mi-mejora`.
+2. Corré `node tools/test.mjs` antes de hacer commit.
+3. Abrí un pull request. **Nunca** subas `profile.json`, `.user.js` generados ni capturas con datos reales.
 
-Para reportar un selector roto de HiringRoom, abrí un
-[issue](https://github.com/javiermedinaj/hiringroom-autofill/issues) con el log
-del panel (sin datos personales).
+Si HiringRoom cambia algún selector o desplegable, abrí un [issue](https://github.com/javiermedinaj/hiringroom-autofill/issues) pegando el log del panel (sin datos personales).
 
-## Créditos
+---
 
-Userscript y proyecto original: [Javier Medina](https://javiermedina.tech).
-Este sitio no está afiliado a HiringRoom.
+## Licencia y créditos
+
+Distribuido bajo licencia [MIT](LICENSE).  
+Creado por [Javier Medina](https://javiermedina.tech). Este proyecto **no está afiliado a HiringRoom**.
